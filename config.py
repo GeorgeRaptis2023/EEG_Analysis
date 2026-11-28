@@ -3,12 +3,11 @@ Project-wide configuration and constants
 Dataset: https://www.kaggle.com/datasets/disbeat/bciaut-p300
     - 15 subjects (ASD), 7 sessions, Train/Test split per session
     - 8 EEG channels, 250 Hz sampling rate
-    - Epochs: -200 ms - 1200 ms relative to stimulus onset (350 samples)
-    - P300 oddball paradigm with 8 stimulus classes; target vs non-target labels
+    - Epochs: -200 ms - 1200 ms (350 samples)
+    - P300 oddball paradigm with 8 stimulus classes(target vs non-target labels)
 """
 
 from pathlib import Path
-
 
 # Paths
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -28,14 +27,24 @@ SFREQ = 250#Hz
 CHANNEL_NAMES = ["C3", "Cz", "C4", "CPz", "P3", "Pz", "P4", "POz"]
 N_CHANNELS = len(CHANNEL_NAMES)
 CHANNEL_TYPES = ["eeg"] * N_CHANNELS
-TMIN = -0.200  # s
-TMAX = 1.196   # s (last sample: TMIN + (N_SAMPLES - 1) / SFREQ)
+TMIN = -0.2
+TMAX = 1.196 
 N_SAMPLES = 350  # per epoch
 
-# Stimulus
-N_STIMULUS_CLASSES = 8# flash groups 1–8
+N_STIMULUS_CLASSES = 8  # 8 virtual room objects
 TARGET_LABEL = 1
 NON_TARGET_LABEL = 0
+
+OBJECT_NAMES = {
+    1: "Books",
+    2: "Radio",
+    3: "Printer",
+    4: "Laptop",
+    5: "Ball",
+    6: "Corkboard",
+    7: "Wooden Plane",
+    8: "Picture",
+}
 
 # Pipeline defaults 
 XDAWN_N_COMPONENTS = 5
