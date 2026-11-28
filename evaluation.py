@@ -22,7 +22,7 @@ def decode_target_object(y_proba, events, n_blocks=None, runs_per_block=None, n_
     """Decode the intended target object (1..n_stimuli) per block from per-flash probabilities."""
     if n_blocks is None and runs_per_block is not None:
         n_blocks = len(y_proba) // (runs_per_block * n_stimuli)
-    else n_blocks is not None:
+    else:
         flashes_per_block = len(y_proba) // n_blocks
  
 
